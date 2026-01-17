@@ -6,8 +6,7 @@ Il se découpe en trois parties
 
 ## Schéma simplifié
 
-
-<img width="989" height="1681" alt="Aquamancy drawio(1)" src="https://github.com/user-attachments/assets/7711935d-70a8-49b4-adb3-6f32183aea88" />
+<img width="989" height="1681" alt="Aquamancy drawio" src="https://github.com/user-attachments/assets/ca34098e-6d5e-4913-8fd6-7ee41cdc0be2" />
 
 source :
  https://drive.google.com/file/d/1_xpUfxHvmOfOnSvqXQetSVYd9ivZO329/view?usp=sharing
