@@ -3,6 +3,9 @@
 Le projet Aquamancy permet la remontée et l'analyse de données de sondes de température pour une utilisation avec des aquariums.
 
 Il se découpe en trois parties
+* Aquamancy (Server) -> Le raspberry pi qui récolte et stock les données des sondes
+* AquamancyHealthCheck -> Une application sur le cloud Azure pour vérifier l'état de santé du raspberry pi
+* AquamancyMicroController -> La sonde pour l'aquarium
 
 ## Schéma simplifié
 
