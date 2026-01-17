@@ -94,6 +94,19 @@ Le code de l'application est dispo ici : https://github.com/letneu/aquamancy/tre
 
 Pré-requis : Thonny
 
+## Gestion des erreurs
+En cas de fonctionnement normal la led doit rester allumée et s’éteindre brièvement lors de l'envoi des données au serveur
+En cas d'erreur, la led va clignoter un certain nombre de fois, faire une pause puis clignoter à nouveau et ce pendant 60 sec
+
+Il est possible de determiner la nature de l'erreur en fonction du nombre de clignotements 
+
+2 : Erreur de connexion à la sonde
+3 : Erreur de connexion au wifi -> Vérifier le fichier config.json en utilisant thonny ou mpremote en branchant la sonde sur le pc
+4 : Erreur de lecture de la sonde
+5 : Erreur de communication avec le serveur > Vérifier le fichier config.json en utilisant thonny ou mpremote en branchant la sonde sur le pc
+6 : Erreur de récupération de l'ID unique de la machine
+7 : Erreur de lecture du fichier de configuration > Vérifier le fichier config.json en utilisant thonny ou mpremote en branchant la sonde sur le pc
+
 ## Compilation et déploiement
 TODO !
 
