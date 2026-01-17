@@ -25,7 +25,9 @@ Le code de l'application est dispo ici : https://github.com/letneu/aquamancy/tre
 Pré-requis : Visual Studio 2026 comunity avec le module asp.net core
 
 ## Compilation et déploiement
-TODO !
+Visual studio 2026 avec le module ASP.NET core
+Prévoir la compilation pour cibler de l'ARM64/linux
+Déplacer tout le dossier du resultat de la compilation sur le raspbery pi serveur.
 
 ## Configuration
 L'application web asp.net core Aquamancy est lancée depuis 2 services linux
@@ -79,7 +81,8 @@ Le code de l'application est dispo ici : https://github.com/letneu/aquamancy/tre
 Pré-requis : Visual Studio 2026 comunity avec le module asp.net core
 
 ## Compilation et déploiement
-TODO !
+Visual studio 2026 avec le module ASP.NET core
+Déploiement Azure par defaut
 
 ## Hardware
 Container d'application web Azure (compte de Voltneu) sur un plan gratuit
@@ -100,8 +103,6 @@ En cas d'erreur, la led va clignoter un certain nombre de fois, faire une pause 
 
 Il est possible de determiner la nature de l'erreur en fonction du nombre de clignotements 
 
-
-
 * 2 : Erreur de connexion à la sonde
 * 3 : Erreur de connexion au wifi -> Vérifier le fichier config.json en utilisant thonny ou mpremote en branchant la sonde sur le pc
 * 4 : Erreur de lecture de la sonde
@@ -110,7 +111,8 @@ Il est possible de determiner la nature de l'erreur en fonction du nombre de cli
 * 7 : Erreur de lecture du fichier de configuration > Vérifier le fichier config.json en utilisant thonny ou mpremote en branchant la sonde sur le pc
 
 ## Compilation et déploiement
-TODO !
+Il suffit de déployer le main.py en utilisant Thonny
+Au premier lancement un fichier config.json sera créé avec une configuration par défaut contenant les credentials du wifi et l'url du serveur, il est possible de l'éditer soit avec Thonny soit avec mpremote
 
 ## Hardware
 * Microcontrôleur Raspbery pico 2 wifi
