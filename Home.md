@@ -113,6 +113,9 @@ Il est possible de determiner la nature de l'erreur en fonction du nombre de cli
 * 6 : Erreur de récupération de l'ID unique de la machine
 * 7 : Erreur de lecture du fichier de configuration > Vérifier le fichier config.json en utilisant thonny ou mpremote en branchant la sonde sur le pc
 
+Le script embarque également un watchdog qui va redémarrer le microcontrôleur si il ne termine pas une boucle d'envoi classique en moins de 20 min
+Les redémarrages peuvent êtres monitorés via la colonne "last_booted_at" de la table Probe
+
 ## Compilation et déploiement
 Il suffit de déployer le main.py en utilisant Thonny
 Au premier lancement un fichier config.json sera créé avec une configuration par défaut contenant les credentials du wifi et l'url du serveur, il est possible de l'éditer soit avec Thonny soit avec mpremote
