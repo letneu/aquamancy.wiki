@@ -122,14 +122,12 @@ Au premier lancement un fichier config.json sera créé avec une configuration p
 
 ## Hardware
 * Microcontrôleur Raspbery pico 2 wifi
-* Sonde de température DS18B20
+* Sonde de température DS18B20 en mode onewire  + résistance
 * Led de couleur + résistance
 
 ## Software
 * Le script "main" en python permettant la récupération et l'envoie de la température via wifi vers Aquamancy (Server)
 Lors de l'envoi de la temperature vers Aquamancy (Server) celui ci répond avec un certain nombre de paramètres dont la fréquence de l'envoi de la sonde afin que celle ci puisse se mettre à la fréquence précisée dans la table "probes"
-
-Pour l'instant le credentials du wifi sont hard codés directement dans le code applicatif (pas de fichier de config)
-A noter que python n'est pas un langage compilé et qu'on peut juste éditer directement le code du microcontrôleur.
-TODO
-
+La sonde envoi également la qualité de la réception du wifi qui est stockée dans la colonne rssi de la table Probe
+Lorsqu'une sonde communique la colonne last_communication_date de la table Probe est mise à jour
+Lorsqu'une sonde redémarre la colonne last_booted_at de la table Probe est mise à jour
