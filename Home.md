@@ -31,6 +31,7 @@ Pré-requis : Visual Studio 2026 comunity avec le module asp.net core
 Visual studio 2026 avec le module ASP.NET core
 Prévoir la compilation pour cibler de l'ARM64/linux
 Déplacer tout le dossier du resultat de la compilation sur le raspbery pi serveur.
+Il n'y a pas besoin d'un serveur web externe type nginx ou apache, l'application contient son propre serveur interne (Kestrel)
 
 ## Configuration
 L'application web asp.net core Aquamancy est lancée depuis 2 services linux
@@ -62,7 +63,7 @@ _Toutes les x min, vérifie pour toutes les sondes si elles sont dans la plage d
 Commande pour récupérer les logs en direct de l'application en mode tail : 
 sudo journalctl -u aquamancy -f
 
-Pour éviter de surcharger le raspbery qui est délicat et sensible, il n'y a pas d'output de log texte.
+Pour éviter de surcharger le raspbery qui est délicat et sensible (mais il fait de son mieux), il n'y a pas d'output de log texte.
 
 ## Base de données
 L'application Aquamancy (Server) dépend d'une base de données pour fonctionner
@@ -106,9 +107,9 @@ En cas d'erreur, la led va clignoter un certain nombre de fois, faire une pause 
 
 Il est possible de determiner la nature de l'erreur en fonction du nombre de clignotements 
 
-* 2 : Erreur de connexion à la sonde
+* 2 : Erreur de connexion à la sonde de temperature
 * 3 : Erreur de connexion au wifi -> Vérifier le fichier config.json en utilisant thonny ou mpremote en branchant la sonde sur le pc
-* 4 : Erreur de lecture de la sonde
+* 4 : Erreur de lecture de la sonde de temperature
 * 5 : Erreur de communication avec le serveur > Vérifier le fichier config.json en utilisant thonny ou mpremote en branchant la sonde sur le pc
 * 6 : Erreur de récupération de l'ID unique de la machine
 * 7 : Erreur de lecture du fichier de configuration > Vérifier le fichier config.json en utilisant thonny ou mpremote en branchant la sonde sur le pc
@@ -127,7 +128,7 @@ Au premier lancement un fichier config.json sera créé avec une configuration p
 
 ## Software
 * Le script "main" en python permettant la récupération et l'envoie de la température via wifi vers Aquamancy (Server)
-Lors de l'envoi de la temperature vers Aquamancy (Server) celui ci répond avec un certain nombre de paramètres dont la fréquence de l'envoi de la sonde afin que celle ci puisse se mettre à la fréquence précisée dans la table "probes"
-La sonde envoi également la qualité de la réception du wifi qui est stockée dans la colonne rssi de la table Probe
-Lorsqu'une sonde communique la colonne last_communication_date de la table Probe est mise à jour
-Lorsqu'une sonde redémarre la colonne last_booted_at de la table Probe est mise à jour
+Lors de l'envoi de la temperature vers Aquamancy (Server) celui ci répond avec un certain nombre de paramètres dont la fréquence de l'envoi du microcontrôleur afin que celle ci puisse se mettre à la fréquence précisée dans la table "probes"
+Le microcontrôleur envoi également la qualité de la réception du wifi qui est stockée dans la colonne rssi de la table Probe
+Lorsqu'un microcontrôleur communique la colonne last_communication_date de la table Probe est mise à jour
+Lorsqu'un microcontrôleur redémarre la colonne last_booted_at de la table Probe est mise à jour
